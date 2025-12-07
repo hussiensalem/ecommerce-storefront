@@ -1,11 +1,12 @@
 // src/components/Navbar.jsx
 import React, { useEffect, useRef, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { FiSearch, FiUser, FiShoppingBag, FiMenu, FiX } from "react-icons/fi";
 import { useAppSelector } from "../app/hooks";
 import { selectCartTotalItems } from "../features/cart/cartSlice";
 
 function Navbar() {
+  const navigate = useNavigate();
   const [navBg, setNavBg] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
@@ -35,7 +36,11 @@ function Navbar() {
 
   const handleSubmitSearch = (e) => {
     e.preventDefault();
-    setSearchOpen(false);
+    if (searchQuery.trim()) {
+      navigate(`/products?search=${encodeURIComponent(searchQuery.trim())}`);
+      setSearchOpen(false);
+      setSearchQuery("");
+    }
   };
 
   return (

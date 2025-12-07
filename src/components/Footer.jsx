@@ -45,10 +45,10 @@ export default function Footer() {
             </div>
 
             <div className="flex gap-10 text-sm">
-              <Link to="/">Home</Link>
-              <Link to="/products">Product</Link>
-              <Link to="/about">About</Link>
-              <Link to="/contact">Contact Us</Link>
+              <Link to="/" className="hover:text-blue-400 transition">Home</Link>
+              <Link to="/products" className="hover:text-blue-400 transition">Products</Link>
+              <Link to="/about" className="hover:text-blue-400 transition">About</Link>
+              <Link to="/contact" className="hover:text-blue-400 transition">Contact Us</Link>
             </div>
           </div>
           <div className="mt-14">

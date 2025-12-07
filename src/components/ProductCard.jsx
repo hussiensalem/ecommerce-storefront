@@ -12,6 +12,7 @@ const ProductCard = ({
   priceLabel,
   isNew,
   isHot,
+  rating,
   onClick,
 }) => {
   const navigate = useNavigate();
@@ -66,8 +67,8 @@ const ProductCard = ({
         onClick={handleClick}
         className="p-4 bg-white rounded-lg hover:shadow-lg transition relative w-full text-left flex-1 flex flex-col"
       >
-        {/* Fixed image container height */}
-        <div className="w-full h-48 flex items-center justify-center rounded-lg overflow-hidden bg-gray-100 flex-shrink-0">
+        {/* Fixed image container with consistent aspect ratio */}
+        <div className="w-full aspect-square flex items-center justify-center rounded-lg overflow-hidden bg-gray-100 flex-shrink-0">
           <img
             src={
               imageError
@@ -76,7 +77,7 @@ const ProductCard = ({
             }
             alt={name}
             onError={() => setImageError(true)}
-            className="max-w-full max-h-full object-contain transition-transform duration-300 group-hover:scale-105"
+            className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
           />
         </div>
 
@@ -86,9 +87,27 @@ const ProductCard = ({
             <h3 className="font-semibold text-gray-800 text-sm line-clamp-2 min-h-7">
               {name}
             </h3>
-            <div className="flex items-center text-gray-500 text-sm mt-1">
-              {"★".repeat(5)}
-            </div>
+            {rating && (
+              <div className="flex items-center gap-1 mt-1">
+                <div className="flex items-center">
+                  {Array.from({ length: 5 }).map((_, i) => (
+                    <span
+                      key={i}
+                      className={`text-sm ${
+                        i < Math.floor(rating)
+                          ? "text-yellow-400"
+                          : "text-gray-300"
+                      }`}
+                    >
+                      ★
+                    </span>
+                  ))}
+                </div>
+                <span className="text-xs text-gray-500 ml-1">
+                  {rating.toFixed(1)}
+                </span>
+              </div>
+            )}
           </div>
 
           <p className="text-gray-900 font-semibold text-sm mt-2">
